@@ -47,7 +47,10 @@ The alternative version provides a sophisticated `fn_model_select` mechanism for
 
 ### 6.1 `radiomics-tools` (GitHub)
 The modern foundation for the Python migration:
-- **`qradiomics` Python Package:** Contains the package structure for the target migration. Currently includes modules for `contour`, `io`, `model`, and `util`.
+- **Early `qradiomics` Implementation:** While development was paused, the `qradiomics` folder contains high-value assets:
+    - **Canonical Feature List:** `util/organize_features.py` defines the comprehensive target feature set (Shape, Intensity, Texture, Run-Length).
+    - **Core Utilities:** `util/image_resample.py`, `util/arithmetic.py`, and `util/boolean.py` are already implemented.
+    - **Modeling:** `model/feature_selector.py` contains logic for automated feature selection.
 - **C++/ITK Core:** High-performance implementations for Run-Length features and DICOM/NRRD conversions.
 - **Utilities:** Python scripts for image resampling and data organization.
 
