@@ -3,6 +3,7 @@
     - [System Overview](architecture/System-Overview.md)
     - [Adaptive SMSM Segmentation](architecture/Adaptive-SMSM-Segmentation.md)
     - [Functional Radiomics](architecture/Functional-Radiomics.md)
+    - [Automated Feature Selection](architecture/Automated-Feature-Selection.md)
 - [Reports](reports/_context.md)
     - [MATLAB Analysis Report](reports/MATLAB-Analysis-Report.md)
 - [Log](log.md)
