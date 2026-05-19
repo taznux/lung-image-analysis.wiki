@@ -33,8 +33,15 @@ Identifies potential nodules:
 
 ### 5. Nodule Segmentation & Evaluation (`nodule_segmentation/`)
 Refines nodule boundaries and calculates metrics:
-- `fn_nodule_segmentation_multitreshold`: Segmentation logic.
+- `fn_nodule_segmentation_multitreshold`: Basic multi-threshold segmentation logic.
 - **Evaluation Metrics:** ASSD, VOE, RAVD, Nodule Edge detection.
+
+### 5a. Advanced Nodule Segmentation (from `@../nodule_detection`)
+The alternative version provides a sophisticated `fn_model_select` mechanism for high-precision boundary refinement:
+- **Type 1 & 2 (Deformable Models):** Uses Sphere/Cube ring initialization followed by a deformable model adaptation.
+- **Type 3 & 4 (SMSM):** Sphere Mesh Segmentation Model (SMSM) with Sphere/Cube ring initialization.
+- **Type 5 (Adaptive SMSM):** Triangle mesh sphere model with proposed adaptive SMSM adaptation (most advanced).
+- **Process:** These models operate on upsampled (0.5mm) sub-volumes around detected candidates for finer detail.
 
 ### 6. Feature Extraction (`feature_extraction/`)
 Calculates radiomic features:
@@ -47,6 +54,15 @@ Calculates radiomic features:
 - **Edges:** 28
 - **Communities:** 7 core functional clusters identified.
 - **Key Bridge Node:** `main.m` (highest betweenness centrality).
+
+## Version Comparison: `lung-image-analysis` vs `nodule_detection`
+
+| Feature | `lung-image-analysis` | `nodule_detection` |
+|---------|-----------------------|--------------------|
+| **Thresholding** | Lung: >-900 HU | Lung: >-700 HU |
+| **Peak Detection** | `imgaussfilt3` (Native) | `imgaussian` (Custom) |
+| **Segmentation** | Multi-threshold (Simple) | Adaptive SMSM / Deformable (Advanced) |
+| **Architecture** | NRRD-focused IO | DICOM-centric workflow |
 
 ## Migration Strategy for `qradiomics` (Python)
 - **IO:** Replace with `SimpleITK` or `pydicom`.
