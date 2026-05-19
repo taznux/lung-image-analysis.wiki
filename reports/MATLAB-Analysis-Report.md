@@ -42,19 +42,23 @@ The alternative version provides a sophisticated `fn_model_select` mechanism for
 - **Type 3 & 4 (SMSM):** Sphere Mesh Segmentation Model (SMSM) with Sphere/Cube ring initialization.
 - **Type 5 (Adaptive SMSM):** Triangle mesh sphere model with proposed adaptive SMSM adaptation (most advanced).
 - **Process:** These models operate on upsampled (0.5mm) sub-volumes around detected candidates for finer detail.
-
 ## 6. Radiomics Tools Ecosystem
 
-### 6.1 `radiomics-tools` (GitHub)
-The modern foundation for the Python migration:
-- **Early `qradiomics` Implementation:** While development was paused, the `qradiomics` folder contains high-value assets:
-    - **Canonical Feature List:** `util/organize_features.py` defines the comprehensive target feature set (Shape, Intensity, Texture, Run-Length).
-    - **Core Utilities:** `util/image_resample.py`, `util/arithmetic.py`, and `util/boolean.py` are already implemented.
-    - **Modeling:** `model/feature_selector.py` contains logic for automated feature selection.
-- **C++/ITK Core:** High-performance implementations for Run-Length features and DICOM/NRRD conversions.
-- **Utilities:** Python scripts for image resampling and data organization.
+### 6.1 `qradiomics` (Active Platform - `../qradiomics`)
+The primary and most modern target for the migration. It is a full-stack Nexus-integrated project:
+- **CLI (`cli/`):** Rich command set including `extract`, `analyze`, and `results`.
+- **Backend (`backend/`):** Service-oriented architecture with API, background services, and pipeline generation.
+- **Frontend (`frontend/`):** Web-based dashboard for result visualization.
+- **Status:** This is the **Active Development** repository where MATLAB logic should be integrated as modern Python services or CLI tools.
 
-### 6.2 `radiomics-tools_bitbucket` (Specialized/Legacy)
+### 6.2 `radiomics-tools` (GitHub - Legacy Skeleton)
+The early foundation for the Python migration:
+- **Early `qradiomics` Implementation:** Contains high-value assets like the canonical feature list and core utilities (resampling, arithmetic).
+- **C++/ITK Core:** High-performance implementations for Run-Length features.
+- **Role:** Source of legacy Python utilities and high-performance C++ filters to be ported to the active platform.
+
+### 6.3 `radiomics-tools_bitbucket` (Specialized/Legacy)
+...
 Contains unique tools and specialized converters:
 - **`VFFeatureExtraction`:** Specialized C++ module for **Functional Imaging/Ventilation** features (Vector Divergence, Critical Points).
 - **Specialized DICOM Converters:** Tailored converters for HCC and NLST datasets.
